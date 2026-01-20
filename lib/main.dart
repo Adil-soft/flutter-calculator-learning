@@ -11,9 +11,9 @@ class WidgetCalculator extends StatefulWidget{
 
 class _StateCalculator extends State<WidgetCalculator>{
  String display ='0';
- int number1 = 0;
- int number2 = 0;
- String operador= ' ';
+ double number1 = 0;
+ double number2 = 0;
+ String operador= '';
  @override
  Widget build(BuildContext context){
   return Column(
@@ -62,7 +62,7 @@ class _StateCalculator extends State<WidgetCalculator>{
         color:Colors.blueAccent,
         child:ElevatedButton(
          onPressed:(){
-          number1 = int.parse(display);
+          number1 = double.parse(display);
           operador = '+';
           setState((){
            display ='0';
@@ -79,7 +79,7 @@ class _StateCalculator extends State<WidgetCalculator>{
         child:ElevatedButton(
          onPressed:(){
            operador ='-';
-           number1 = int.parse(display);
+           number1 = double.parse(display);
            setState((){
             display = '0';
             
@@ -96,7 +96,7 @@ class _StateCalculator extends State<WidgetCalculator>{
         color:Colors.blueAccent,
         child:ElevatedButton(
          onPressed:(){
-          number1 = int.parse(display);
+          number1 = double.parse(display);
           operador='*';
           setState((){
            display = '0';
@@ -112,7 +112,7 @@ class _StateCalculator extends State<WidgetCalculator>{
         color:Colors.blueAccent,
         child:ElevatedButton(
          onPressed:(){
-          number1 = int.parse(display);
+          number1 = double.parse(display);
           operador = '/';
           setState((){
            display = '0';
@@ -143,7 +143,21 @@ class _StateCalculator extends State<WidgetCalculator>{
         color:Colors.blueAccent,
         child:ElevatedButton(
          onPressed:(){
-           number2 = int.parse(display);
+          setState((){
+           display+= '.';
+          });
+         },
+         child:Text('.'),
+        ),
+       ),
+       Container(
+        height:100,
+        width:100,
+        margin:EdgeInsets.all(3),
+        color:Colors.blueAccent,
+        child:ElevatedButton(
+         onPressed:(){
+           number2 = double.parse(display);
            if( operador == '+'){
               number1 += number2;
            }
@@ -154,7 +168,7 @@ class _StateCalculator extends State<WidgetCalculator>{
              number1 *= number2;
            }
            if( operador == '/'  && number2 != 0){
-            number1 ~/= number2;
+            number1 /= number2;
            }else if( number2 == 0){
             setState((){
              display ="Error";
