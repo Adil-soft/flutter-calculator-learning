@@ -84,7 +84,7 @@ class _StateCalculator extends State<WidgetCalculator>{
         color:Colors.blueAccent,
         child:ElevatedButton(
          onPressed:(){
-          _onPressedBUtton('+');
+          _onPressedButton('+');
          },
          child:Text("+"),
         ),
