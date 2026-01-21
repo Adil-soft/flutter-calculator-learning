@@ -8,13 +8,56 @@ class WidgetCalculator extends StatefulWidget{
   return _StateCalculator();
  }
 }
-
+ 
 class _StateCalculator extends State<WidgetCalculator>{
  String display ='0';
  double number1 = 0;
  double number2 = 0;
  String operador= '';
- 
+ void  _resetCalculator(){
+  number1 = 0;
+  number2 = 0;
+  operador ='';
+ }
+ void _showDisplay(String message){
+  setState((){
+   display= message;
+  });
+ }
+ void _calcularResultado(String op){
+  number2 = double.parse(display);
+  try{
+	  switch(op){
+	   case '+':
+		    number1 += number2;
+	   	    break;
+	   case '-':
+	   	    number1 -= number2;
+	   	    break;
+	   case '*':
+	     	    number1 *= number2;
+	   	    break;
+	   case '/' when number2 !=0:
+	   	    number1 /= number2;
+	   	    break;
+	   case '/':
+	   	     _showDisplay("Division by 0");
+	   	     return;
+	   default:
+	   	    _showDisplay("Unknown Operation");
+	   	    return;
+	   	    
+	  }
+   }catch (e){
+    	_showDisplay("Unknown Error");
+    	return;
+   	
+   }
+   
+  _showDisplay(number1.toString());
+  _resetCalculator();
+  
+ }
  void _onPressedButton(String op){
   operador = op;
   if(operador =='clear'){
@@ -33,7 +76,7 @@ class _StateCalculator extends State<WidgetCalculator>{
    });
   }
   
- }
+ 
 
  @override
  Widget build(BuildContext context){
@@ -161,31 +204,8 @@ class _StateCalculator extends State<WidgetCalculator>{
         color:Colors.blueAccent,
         child:ElevatedButton(
          onPressed:(){
-           number2 = double.parse(display);
-           if( operador == '+'){
-              number1 += number2;
-           }
-           if( operador == '-'){
-             number1 -= number2;
-           }
-           if( operador == '*'){
-             number1 *= number2;
-           }
-           if( operador == '/'  && number2 != 0){
-            number1 /= number2;
-           }else if( number2 == 0){
-            setState((){
-             display ="Error";
-             return;
-            });
-           }
-           setState((){
-            display = number1.toString();
-            number1 = 0;
-            number2 = 0;
-            operador ='';
-            
-           });
+          _calcularResultado(operador);
+           
          },
          child:Text("="),
         ),
