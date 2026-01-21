@@ -16,26 +16,25 @@ class _StateCalculator extends State<WidgetCalculator>{
  String operador= '';
  
  void _onPressedButton(String op){
-  if(op=='clear'){
+  operador = op;
+  if(operador =='clear'){
    setState((){
     display ='0';
    });
    number1 = 0;
    number2 = 0;
    operador ='';
-  }else{
-   operador = op;
+   return;
+  }
+   
    number1 = double.parse(display);
    setState((){
     display = '0';
    });
   }
-  operador = op;
-  setState((){
-   display = '0';
-  });
- 
+  
  }
+
  @override
  Widget build(BuildContext context){
   return Column(
