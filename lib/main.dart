@@ -14,6 +14,28 @@ class _StateCalculator extends State<WidgetCalculator>{
  double number1 = 0;
  double number2 = 0;
  String operador= '';
+ 
+ void _onPressedButton(String op){
+  if(op=='clear'){
+   setState((){
+    display ='0';
+   });
+   number1 = 0;
+   number2 = 0;
+   operador ='';
+  }else{
+   operador = op;
+   number1 = double.parse(display);
+   setState((){
+    display = '0';
+   });
+  }
+  operador = op;
+  setState((){
+   display = '0';
+  });
+ 
+ }
  @override
  Widget build(BuildContext context){
   return Column(
@@ -62,11 +84,7 @@ class _StateCalculator extends State<WidgetCalculator>{
         color:Colors.blueAccent,
         child:ElevatedButton(
          onPressed:(){
-          number1 = double.parse(display);
-          operador = '+';
-          setState((){
-           display ='0';
-          });
+          _onPressedBUtton('+');
          },
          child:Text("+"),
         ),
@@ -78,12 +96,7 @@ class _StateCalculator extends State<WidgetCalculator>{
         color:Colors.blueAccent,
         child:ElevatedButton(
          onPressed:(){
-           operador ='-';
-           number1 = double.parse(display);
-           setState((){
-            display = '0';
-            
-           });
+          _onPressedButton('-');
          },
          child:Text('-'),
          
@@ -96,11 +109,7 @@ class _StateCalculator extends State<WidgetCalculator>{
         color:Colors.blueAccent,
         child:ElevatedButton(
          onPressed:(){
-          number1 = double.parse(display);
-          operador='*';
-          setState((){
-           display = '0';
-          });
+          _onPressedButton('*');
          },
          child:Text('*'),
         ),
@@ -112,11 +121,7 @@ class _StateCalculator extends State<WidgetCalculator>{
         color:Colors.blueAccent,
         child:ElevatedButton(
          onPressed:(){
-          number1 = double.parse(display);
-          operador = '/';
-          setState((){
-           display = '0';
-          });
+          _onPressedButton('/');
          },
          child:Text('/'),
         ),
@@ -128,10 +133,7 @@ class _StateCalculator extends State<WidgetCalculator>{
         color:Colors.blueAccent,
         child:ElevatedButton(
          onPressed:(){
-           setState((){
-            display = '0';
-            number1 = 0;
-           });
+          _onPressedButton('clear');
          },
          child:Text("Clear"),
         ),
@@ -144,7 +146,10 @@ class _StateCalculator extends State<WidgetCalculator>{
         child:ElevatedButton(
          onPressed:(){
           setState((){
-           display+= '.';
+           if(!display.contains('.')){
+            display+= '.';
+           }
+           
           });
          },
          child:Text('.'),
