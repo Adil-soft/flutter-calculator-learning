@@ -14,6 +14,22 @@ class _StateCalculator extends State<WidgetCalculator>{
  double number1 = 0;
  double number2 = 0;
  String operador= '';
+ String operation ='';
+ 
+ Widget _buildButton(String label, VoidCallback  onTap){
+  
+  return Container(
+   height:100,
+   width:100,
+   color:Colors.blueAccent,
+   margin: const EdgeInsets.all(3),
+   child:ElevatedButton(
+   onPressed:onTap,
+   child:Text(label),
+   ),
+  );
+  
+ }
  void  _resetCalculator(){
   number1 = 0;
   number2 = 0;
@@ -60,6 +76,19 @@ class _StateCalculator extends State<WidgetCalculator>{
  }
  void _onPressedButton(String op){
   operador = op;
+  if(double.tryParse(operador) != null){
+   if(display == '0'){
+    setState((){
+     display = operador;
+    });
+    return;
+   }else{
+    setState((){
+     display += operador;
+    });
+    return;
+   }
+  }
   if(operador =='clear'){
    setState((){
     display ='0';
@@ -69,7 +98,15 @@ class _StateCalculator extends State<WidgetCalculator>{
    operador ='';
    return;
   }
-   
+  if( operador == '.'){
+   if(!display.contains('.')){
+    setState((){
+     display+='.';
+    });
+    return;
+   }else return;
+  }
+   operation = operador;
    number1 = double.parse(display);
    setState((){
     display = '0';
@@ -99,117 +136,15 @@ class _StateCalculator extends State<WidgetCalculator>{
      child:Wrap(
       children:[
        for(var i =0 ; i < 10;i++)
-       Container(
-        height:100,
-        width:100,
-        margin:EdgeInsets.all(3),
-        color:Colors.blueAccent,
-        child:ElevatedButton(
-         onPressed:(){
-          setState((){
-            if(display =='0'){
-             display = '$i';
-            }else{
-             display += '$i';
-            }
-          }
-          );
-          print("button:$i pulsado");
-         },
-         child:Text("$i"),
-        ),
-       ),
-        Container(
-        height:100,
-        width:100,
-        margin:EdgeInsets.all(3),
-        color:Colors.blueAccent,
-        child:ElevatedButton(
-         onPressed:(){
-          _onPressedButton('+');
-         },
-         child:Text("+"),
-        ),
-       ),
-       Container(
-        height:100,
-        width:100,
-        margin:EdgeInsets.all(3),
-        color:Colors.blueAccent,
-        child:ElevatedButton(
-         onPressed:(){
-          _onPressedButton('-');
-         },
-         child:Text('-'),
-         
-        ),
-       ),
-       Container(
-        height:100,
-        width:100,
-        margin:EdgeInsets.all(3),
-        color:Colors.blueAccent,
-        child:ElevatedButton(
-         onPressed:(){
-          _onPressedButton('*');
-         },
-         child:Text('*'),
-        ),
-       ),
-       Container(
-        height:100,
-        width:100,
-        margin:EdgeInsets.all(3),
-        color:Colors.blueAccent,
-        child:ElevatedButton(
-         onPressed:(){
-          _onPressedButton('/');
-         },
-         child:Text('/'),
-        ),
-       ),
-       Container(
-        height:100,
-        width:100,
-        margin:EdgeInsets.all(3),
-        color:Colors.blueAccent,
-        child:ElevatedButton(
-         onPressed:(){
-          _onPressedButton('clear');
-         },
-         child:Text("Clear"),
-        ),
-       ),
-       Container(
-        height:100,
-        width:100,
-        margin:EdgeInsets.all(3),
-        color:Colors.blueAccent,
-        child:ElevatedButton(
-         onPressed:(){
-          setState((){
-           if(!display.contains('.')){
-            display+= '.';
-           }
-           
-          });
-         },
-         child:Text('.'),
-        ),
-       ),
-       Container(
-        height:100,
-        width:100,
-        margin:EdgeInsets.all(3),
-        color:Colors.blueAccent,
-        child:ElevatedButton(
-         onPressed:(){
-          _calcularResultado(operador);
-           
-         },
-         child:Text("="),
-        ),
-       ),
+        _buildButton('$i', () => _onPressedButton('$i')),
+       _buildButton('+', () => _onPressedButton('+')),
+       _buildButton('-', () => _onPressedButton('-')),
+       _buildButton('*', () => _onPressedButton('*')),
+       _buildButton('/', () => _onPressedButton('/')),
+       _buildButton('clear', () => _onPressedButton('clear')),
+       _buildButton('.', () => _onPressedButton('.')),
+       _buildButton('=', () => _calcularResultado(operation)),
+       
       ],
      ),
     ),
