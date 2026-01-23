@@ -6,8 +6,8 @@ class CalculatorLogic{
  String _operation ='';
  //Getter: nos permite al main obtener el display sin cambiarlo. "modo lectura"
  String get display => _display;
- 
- 
+ String get operation => _operation;
+ // ==== PROCESS INPUT BUTTON ==== 
  void onPressedButton(String op){
   _operador = op;
   if(double.tryParse(_operador) != null){
@@ -35,13 +35,15 @@ class CalculatorLogic{
    _operation = _operador;
    _number1 = double.parse(_display);
    _display ='0';
-  }
+ }
  
-  // ***************
-  void calcularResultado(String op){
+  // ==== PROCESAR LA OPERACION =====
+  void calcularResultado(){
+   if(_operation.isEmpty) return;
+   
   _number2 = double.parse(_display);
   try{
-	  switch(op){
+	  switch(_operation){
 	   case '+':
 		    _number1 += _number2;
 	   	    break;
@@ -68,18 +70,18 @@ class CalculatorLogic{
    	
    }
    
-  
+  _display = _number1.toString();
   _resetCalculator();
   
  }
  
- //**********
+ // ==== RESET ====
   void  _resetCalculator(){
   _number1 = 0;
   _number2 = 0;
   _operador ='';
  }
- //*******************
+ 
  
  
 
