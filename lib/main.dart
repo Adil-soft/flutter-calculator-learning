@@ -16,14 +16,18 @@ class _StateCalculator extends State<WidgetCalculator>{
  String _operador= '';
  String _operation ='';
  
- Widget _buildButton(String label, VoidCallback  onTap){
+ Widget _buildButton(String label, VoidCallback  onTap, Color color){
   
   return Container(
    height:100,
    width:100,
-   color:Colors.blueAccent,
    margin: const EdgeInsets.all(3),
    child:ElevatedButton(
+   style:ElevatedButton.styleFrom(
+    backgroundColor:color,
+    foregroundColor:Colors.white,
+    shape: const RoundedRectangleBorder(), //  (Para que sean botones cuadrados o con bordes rectos). 
+   ),
    onPressed:onTap,
    child:Text(label),
    ),
@@ -136,14 +140,14 @@ class _StateCalculator extends State<WidgetCalculator>{
      child:Wrap(
       children:[
        for(var i =0 ; i < 10;i++)
-        _buildButton('$i', () => _onPressedButton('$i')),
-       _buildButton('+', () => _onPressedButton('+')),
-       _buildButton('-', () => _onPressedButton('-')),
-       _buildButton('*', () => _onPressedButton('*')),
-       _buildButton('/', () => _onPressedButton('/')),
-       _buildButton('clear', () => _onPressedButton('clear')),
-       _buildButton('.', () => _onPressedButton('.')),
-       _buildButton('=', () => _calcularResultado(_operation)),
+        _buildButton('$i', () => _onPressedButton('$i'), Colors.grey[800]!),
+       _buildButton('+', () => _onPressedButton('+'), Colors.orange!),
+       _buildButton('-', () => _onPressedButton('-'), Colors.orange!),
+       _buildButton('*', () => _onPressedButton('*'), Colors.orange!),
+       _buildButton('/', () => _onPressedButton('/'), Colors.orange!),
+       _buildButton('clear', () => _onPressedButton('clear'), Colors.red[400]!),
+       _buildButton('.', () => _onPressedButton('.'), Colors.orange!),
+       _buildButton('=', () => _calcularResultado(_operation), Colors.green!),
        
       ],
      ),
