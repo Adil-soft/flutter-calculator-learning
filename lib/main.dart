@@ -10,11 +10,11 @@ class WidgetCalculator extends StatefulWidget{
 }
  
 class _StateCalculator extends State<WidgetCalculator>{
- String display ='0';
- double number1 = 0;
- double number2 = 0;
- String operador= '';
- String operation ='';
+ String _display ='0';
+ double _number1 = 0;
+ double _number2 = 0;
+ String _operador= '';
+ String _operation ='';
  
  Widget _buildButton(String label, VoidCallback  onTap){
   
@@ -31,36 +31,36 @@ class _StateCalculator extends State<WidgetCalculator>{
   
  }
  void  _resetCalculator(){
-  number1 = 0;
-  number2 = 0;
-  operador ='';
+  _number1 = 0;
+  _number2 = 0;
+  _operador ='';
  }
  void _showDisplay(String message){
   setState((){
-   display= message;
+   _display= message;
   });
  }
  void _calcularResultado(String op){
-  number2 = double.parse(display);
+  _number2 = double.parse(_display);
   try{
 	  switch(op){
 	   case '+':
-		    number1 += number2;
+		    _number1 += _number2;
 	   	    break;
 	   case '-':
-	   	    number1 -= number2;
+	   	    _number1 -= _number2;
 	   	    break;
 	   case '*':
-	     	    number1 *= number2;
+	     	    _number1 *= _number2;
 	   	    break;
-	   case '/' when number2 !=0:
-	   	    number1 /= number2;
+	   case '/' when _number2 !=0:
+	   	    _number1 /= _number2;
 	   	    break;
 	   case '/':
 	   	     _showDisplay("Division by 0");
 	   	     return;
 	   default:
-	   	    _showDisplay("Unknown Operation");
+	   	    _showDisplay("Unknown operation");
 	   	    return;
 	   	    
 	  }
@@ -70,46 +70,46 @@ class _StateCalculator extends State<WidgetCalculator>{
    	
    }
    
-  _showDisplay(number1.toString());
+  _showDisplay(_number1.toString());
   _resetCalculator();
   
  }
  void _onPressedButton(String op){
-  operador = op;
-  if(double.tryParse(operador) != null){
-   if(display == '0'){
+  _operador = op;
+  if(double.tryParse(_operador) != null){
+   if(_display == '0'){
     setState((){
-     display = operador;
+     _display = _operador;
     });
     return;
    }else{
     setState((){
-     display += operador;
+     _display += _operador;
     });
     return;
    }
   }
-  if(operador =='clear'){
+  if(_operador =='clear'){
    setState((){
-    display ='0';
+    _display ='0';
    });
-   number1 = 0;
-   number2 = 0;
-   operador ='';
+   _number1 = 0;
+   _number2 = 0;
+   _operador ='';
    return;
   }
-  if( operador == '.'){
-   if(!display.contains('.')){
+  if( _operador == '.'){
+   if(!_display.contains('.')){
     setState((){
-     display+='.';
+     _display+='.';
     });
     return;
    }else return;
   }
-   operation = operador;
-   number1 = double.parse(display);
+   _operation = _operador;
+   _number1 = double.parse(_display);
    setState((){
-    display = '0';
+    _display = '0';
    });
   }
   
@@ -125,7 +125,7 @@ class _StateCalculator extends State<WidgetCalculator>{
      color:Colors.grey[500],
      padding:EdgeInsets.all(20),
      alignment:Alignment.bottomRight,
-     child:Text('$display',
+     child:Text('$_display',
      style:TextStyle(
       color:Colors.black,
       fontSize:50,
@@ -143,7 +143,7 @@ class _StateCalculator extends State<WidgetCalculator>{
        _buildButton('/', () => _onPressedButton('/')),
        _buildButton('clear', () => _onPressedButton('clear')),
        _buildButton('.', () => _onPressedButton('.')),
-       _buildButton('=', () => _calcularResultado(operation)),
+       _buildButton('=', () => _calcularResultado(_operation)),
        
       ],
      ),
