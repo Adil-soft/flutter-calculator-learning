@@ -70,7 +70,7 @@ class CalculatorLogic{
    	
    }
    
-  _display = _number1.toString();
+  _display = _number1.toStringAsFixed(2).replaceAll(RegExp(r'\.00$'),'');
   _resetCalculator();
   
  }

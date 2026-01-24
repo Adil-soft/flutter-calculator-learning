@@ -22,13 +22,19 @@ class _StateCalculator extends State<WidgetCalculator> {
           color: Colors.grey[500],
           padding: const EdgeInsets.all(20),
           alignment: Alignment.bottomRight,
-          child: Text(
+          child:FittedBox(
+           fit: BoxFit.contain, // el texto se ajusta al tamaño automaticamente.
+           alignment:Alignment.bottomRight,
+           child: Text(
             cal.display, // Fuente única de verdad
             style: const TextStyle(
               color: Colors.black,
               fontSize: 50,
             ),
           ),
+           
+          ),
+          
         ),
         // BOTONERA (Requisito 4: Conectar con setState)
         Expanded(
