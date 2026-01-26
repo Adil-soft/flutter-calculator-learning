@@ -1,6 +1,6 @@
 import "package:flutter/material.dart";
-import "calc_button.dart"; // UI de botones
-import "calculator_logic.dart"; // cerebro lógico
+import "presentation/widgets/calc_button.dart"; // UI de botones
+import "domain/calculator_logic.dart"; // cerebro lógico
 
 class WidgetCalculator extends StatefulWidget {
   @override
