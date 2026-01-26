@@ -10,7 +10,17 @@ class WidgetCalculator extends StatefulWidget {
 class _StateCalculator extends State<WidgetCalculator> {
   // Instancia única del motor de lógica 
   final CalculatorLogic cal = CalculatorLogic();
-
+  // ==== definir el metodo initState ====
+  @override
+  // === sobre-escribir el metodo initsatate definido previamente en el metodo State de la clase statefulwidget ==== 
+  void initState(){
+        // invocar al metodo padre: para priorizar que flutter finalice sus tareas antes que la nuestra ==== 
+  	super.initState();
+  	// cargar datos 
+  	cal.loadData().then((_){
+  	 	setState((){});
+  	});
+  }
   @override
   Widget build(BuildContext context) {
     return Column(
