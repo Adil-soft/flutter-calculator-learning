@@ -1,16 +1,14 @@
-# appcal
+# AppCal v1.0 - POS Calculation Engine
 
-A new Flutter project.
+Este proyecto es un motor de cálculo diseñado bajo principios de **Clean Architecture**, preparado para ser integrado en sistemas de Punto de Venta (POS).
 
-## Getting Started
+##Características Técnicas
+- **Arquitectura Clean:** Separación estricta de capas (Domain, Presentation, Widgets).
+- **Persistencia de Datos:** Implementación de `SharedPreferences` para recuperación de estado ante cierres inesperados (resiliencia de datos).
+- **UI Reactiva:** Manejo de estados asíncronos y diseño responsivo para diferentes resoluciones.
+- **Lógica Pura:** Motor matemático desacoplado de la interfaz de usuario.
 
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Stack Tecnológico
+- Flutter / Dart
+- SharedPreferences (Persistencia local)
+- Git (Control de versiones evolutivo)
